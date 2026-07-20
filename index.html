@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMad Workflow Guide</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    transition: background 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    transition: background 0.4s ease;
+  }
+
+  /* ===== THEME: Light (nature-inspired, earthy) ===== */
+  [data-theme="light"] body {
+    background: #f5f0e8;
+    color: #2c2c26;
+  }
+  [data-theme="light"] body::before {
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 10%, rgba(122,154,109,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 100% 90%, rgba(196,169,125,0.06) 0%, transparent 70%);
+  }
+  [data-theme="light"] .card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(122,154,109,0.15);
+    box-shadow: 0 1px 3px rgba(44,44,38,0.06), 0 4px 12px rgba(44,44,38,0.04);
+  }
+  [data-theme="light"] .card:hover {
+    border-color: rgba(122,154,109,0.30);
+    box-shadow: 0 4px 16px rgba(44,44,38,0.08), 0 8px 24px rgba(122,154,109,0.06);
+  }
+  [data-theme="light"] .tag { background: rgba(122,154,109,0.12); color: #5c7a4f; }
+  [data-theme="light"] code { background: rgba(44,44,38,0.06); color: #5c4a2a; }
+  [data-theme="light"] .step-marker { background: #7a9a6d; color: #fff; }
+  [data-theme="light"] .example-block { background: rgba(196,169,125,0.10); border-left: 3px solid #c4a97d; }
+  [data-theme="light"] .divider { background: linear-gradient(90deg, transparent, rgba(122,154,109,0.20), transparent); }
+  [data-theme="light"] .quick-ref th { background: #7a9a6d; color: #fff; }
+  [data-theme="light"] .quick-ref td { border-bottom: 1px solid rgba(122,154,109,0.10); }
+  [data-theme="light"] .quick-ref tr:nth-child(even) td { background: rgba(122,154,109,0.04); }
+  [data-theme="light"] .principle-num { color: #7a9a6d; background: rgba(122,154,109,0.10); }
+  [data-theme="light"] .epic-card { border-left: 4px solid #7a9a6d; }
+  [data-theme="light"] .section-icon { color: #7a9a6d; }
+  [data-theme="light"] .workflow-arrow { color: #c4a97d; }
+  [data-theme="light"] .tip-icon { color: #c4a97d; }
+  [data-theme="light"] .nav-link:hover { color: #7a9a6d; }
+  [data-theme="light"] footer { border-top: 1px solid rgba(122,154,109,0.12); color: #8a8678; }
+
+  /* ===== THEME: Dark (deep earth, warm dark) ===== */
+  [data-theme="dark"] body {
+    background: #1a1a14;
+    color: #e0ddd4;
+  }
+  [data-theme="dark"] body::before {
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 10%, rgba(122,154,109,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 100% 90%, rgba(196,169,125,0.05) 0%, transparent 70%);
+  }
+  [data-theme="dark"] .card {
+    background: rgba(42,42,34,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(122,154,109,0.12);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.20), 0 4px 12px rgba(0,0,0,0.10);
+  }
+  [data-theme="dark"] .card:hover {
+    border-color: rgba(122,154,109,0.25);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.30), 0 8px 24px rgba(122,154,109,0.05);
+  }
+  [data-theme="dark"] .tag { background: rgba(122,154,109,0.10); color: #a4c497; }
+  [data-theme="dark"] code { background: rgba(224,221,212,0.08); color: #d4c9b0; }
+  [data-theme="dark"] .step-marker { background: #5c7a4f; color: #e0ddd4; }
+  [data-theme="dark"] .example-block { background: rgba(196,169,125,0.06); border-left: 3px solid #8a7a5a; }
+  [data-theme="dark"] .divider { background: linear-gradient(90deg, transparent, rgba(122,154,109,0.12), transparent); }
+  [data-theme="dark"] .quick-ref th { background: #5c7a4f; color: #e0ddd4; }
+  [data-theme="dark"] .quick-ref td { border-bottom: 1px solid rgba(122,154,109,0.08); }
+  [data-theme="dark"] .quick-ref tr:nth-child(even) td { background: rgba(122,154,109,0.03); }
+  [data-theme="dark"] .principle-num { color: #8fb382; background: rgba(122,154,109,0.08); }
+  [data-theme="dark"] .epic-card { border-left: 4px solid #5c7a4f; }
+  [data-theme="dark"] .section-icon { color: #8fb382; }
+  [data-theme="dark"] .workflow-arrow { color: #8a7a5a; }
+  [data-theme="dark"] .tip-icon { color: #8a7a5a; }
+  [data-theme="dark"] .nav-link:hover { color: #8fb382; }
+  [data-theme="dark"] footer { border-top: 1px solid rgba(122,154,109,0.08); color: #6a6658; }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 24px; height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(122,154,109,0.12);
+    box-shadow: 0 1px 6px rgba(44,44,38,0.04);
+  }
+  [data-theme="dark"] nav.scrolled {
+    background: rgba(26,26,20,0.85);
+    border-bottom: 1px solid rgba(122,154,109,0.08);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 1.1rem;
+    text-decoration: none; color: inherit;
+  }
+  .nav-brand svg { width: 28px; height: 28px; }
+  .nav-links { display: flex; align-items: center; gap: 20px; }
+  .nav-link {
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; color: inherit;
+    transition: color 0.3s ease;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-link svg { width: 16px; height: 16px; }
+
+  /* ===== THEME TOGGLE ===== */
+  .theme-toggle {
+    background: none; border: none; cursor: pointer;
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s ease; color: inherit;
+  }
+  .theme-toggle:hover { background: rgba(122,154,109,0.12); }
+  .theme-toggle svg { width: 22px; height: 22px; }
+  .theme-toggle .sun { display: block; }
+  .theme-toggle .moon { display: none; }
+  [data-theme="dark"] .theme-toggle .sun { display: none; }
+  [data-theme="dark"] .theme-toggle .moon { display: block; }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 120px 0 60px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 20px;
+    transition: background 0.4s ease, color 0.4s ease;
+    background: rgba(122,154,109,0.10);
+    color: #7a9a6d;
+  }
+  [data-theme="dark"] .hero-tag { color: #8fb382; }
+  .hero-tag svg { width: 14px; height: 14px; }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 800; line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: #7a9a6d; }
+  [data-theme="dark"] .hero h1 span { color: #8fb382; }
+  .hero p {
+    font-size: 1.15rem; line-height: 1.6;
+    max-width: 640px; margin: 0 auto 32px;
+    color: #8a8678;
+  }
+  [data-theme="dark"] .hero p { color: #9a9688; }
+  .hero-cta {
+    display: flex; justify-content: center; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-cta a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 12px;
+    font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.3s ease;
+  }
+  .hero-cta a svg { width: 18px; height: 18px; }
+  .btn-primary {
+    background: #7a9a6d; color: #fff;
+  }
+  .btn-primary:hover { background: #6b8a5e; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(122,154,109,0.30); }
+  [data-theme="dark"] .btn-primary:hover { box-shadow: 0 4px 16px rgba(122,154,109,0.20); }
+  .btn-secondary {
+    background: rgba(122,154,109,0.08); color: inherit; border: 1px solid rgba(122,154,109,0.20);
+  }
+  .btn-secondary:hover { background: rgba(122,154,109,0.14); transform: translateY(-1px); }
+
+  /* ===== CARD ===== */
+  .card {
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+  }
+
+  /* ===== SECTION ===== */
+  section { padding: 48px 0; }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 32px;
+  }
+  .section-header svg {
+    width: 28px; height: 28px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.6rem; font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .section-subtitle {
+    font-size: 0.95rem;
+    color: #8a8678;
+    margin-top: -20px; margin-bottom: 32px;
+    margin-left: 40px;
+  }
+  [data-theme="dark"] .section-subtitle { color: #9a9688; }
+
+  /* ===== DIVIDER ===== */
+  .divider { height: 1px; margin: 8px 0 48px; }
+
+  /* ===== SCENARIO GRID ===== */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .scenario-card {
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.80);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(122,154,109,0.10);
+    box-shadow: 0 1px 3px rgba(44,44,38,0.04);
+  }
+  [data-theme="dark"] .scenario-card {
+    background: rgba(42,42,34,0.80);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.10);
+    border: 1px solid rgba(122,154,109,0.08);
+  }
+  .scenario-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(122,154,109,0.25);
+    box-shadow: 0 8px 24px rgba(44,44,38,0.06), 0 4px 12px rgba(122,154,109,0.06);
+  }
+  [data-theme="dark"] .scenario-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.20), 0 4px 12px rgba(122,154,109,0.03);
+  }
+  .scenario-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    background: rgba(122,154,109,0.10);
+  }
+  .scenario-icon svg { width: 24px; height: 24px; color: #7a9a6d; }
+  [data-theme="dark"] .scenario-icon svg { color: #8fb382; }
+  .scenario-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+  .scenario-use {
+    font-size: 0.85rem; color: #8a8678; margin-bottom: 16px;
+    display: flex; align-items: flex-start; gap: 6px;
+  }
+  [data-theme="dark"] .scenario-use { color: #9a9688; }
+  .scenario-use svg { width: 14px; height: 14px; margin-top: 3px; flex-shrink: 0; color: #c4a97d; }
+  .workflow-steps {
+    display: flex; flex-direction: column; gap: 8px;
+    margin-bottom: 16px;
+  }
+  .workflow-step {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.9rem;
+  }
+  .step-marker {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .alt-text { font-size: 0.82rem; color: #8a8678; margin-top: -4px; margin-left: 32px; }
+  [data-theme="dark"] .alt-text { color: #9a9688; }
+  .example-block {
+    border-radius: 8px; padding: 12px 16px;
+    margin-top: 12px; font-size: 0.85rem;
+  }
+  .example-block strong { display: block; margin-bottom: 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: #c4a97d; }
+  .example-block ul { list-style: none; padding: 0; }
+  .example-block li {
+    padding: 2px 0; display: flex; align-items: center; gap: 8px;
+  }
+  .example-block li svg { width: 14px; height: 14px; color: #7a9a6d; flex-shrink: 0; }
+
+  /* ===== PRINCIPLES ===== */
+  .principles-list { display: flex; flex-direction: column; gap: 16px; }
+  .principle-item {
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .principle-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem;
+    flex-shrink: 0; margin-top: 1px;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+  .principle-text { font-size: 0.95rem; }
+  .principle-text strong { color: #7a9a6d; }
+  [data-theme="dark"] .principle-text strong { color: #8fb382; }
+
+  /* ===== WORKFLOW DIAGRAM ===== */
+  .workflow-chart {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 4px;
+    padding: 20px 0;
+  }
+  .wf-node {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 18px; border-radius: 10px;
+    font-size: 0.85rem; font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: default;
+    background: rgba(122,154,109,0.08);
+    border: 1px solid rgba(122,154,109,0.12);
+  }
+  [data-theme="dark"] .wf-node {
+    background: rgba(122,154,109,0.06);
+  }
+  .wf-node:hover { background: rgba(122,154,109,0.14); transform: translateY(-1px); }
+  .wf-node svg { width: 16px; height: 16px; }
+  .wf-arrow { color: #c4a97d; font-size: 1.2rem; font-weight: 300; padding: 0 4px; }
+
+  /* ===== EXAMPLE CONSOLE ===== */
+  .example-console {
+    border-radius: 12px; padding: 20px 24px;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 0.8rem; line-height: 1.8;
+    overflow-x: auto;
+    margin-top: 8px;
+    background: rgba(44,44,38,0.04);
+    border: 1px solid rgba(122,154,109,0.08);
+  }
+  [data-theme="dark"] .example-console {
+    background: rgba(0,0,0,0.20);
+    border: 1px solid rgba(122,154,109,0.06);
+  }
+  .ec-line { display: flex; align-items: flex-start; gap: 12px; }
+  .ec-cmd { color: #7a9a6d; font-weight: 600; }
+  [data-theme="dark"] .ec-cmd { color: #8fb382; }
+  .ec-comment { color: #8a8678; font-style: italic; }
+  [data-theme="dark"] .ec-comment { color: #6a6658; }
+  .ec-dash { color: #c4a97d; }
+
+  /* ===== QUICK REF ===== */
+  .quick-ref { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; border-radius: 12px; overflow: hidden; }
+  .quick-ref th, .quick-ref td { padding: 12px 16px; text-align: left; }
+  .quick-ref th { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .quick-ref td:first-child { font-weight: 600; }
+
+  /* ===== EPICS ===== */
+  .epic-card {
+    padding: 20px 24px; border-radius: 12px; margin-bottom: 12px;
+    transition: background 0.4s ease, border-color 0.4s ease;
+    background: rgba(255,255,255,0.50);
+    border: 1px solid rgba(122,154,109,0.06);
+  }
+  [data-theme="dark"] .epic-card {
+    background: rgba(42,42,34,0.50);
+  }
+  .epic-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .epic-card p { font-size: 0.9rem; color: #8a8678; }
+  [data-theme="dark"] .epic-card p { color: #9a9688; }
+
+  /* ===== TIPS ===== */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .tip-card {
+    padding: 20px; border-radius: 12px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.50);
+    border: 1px solid rgba(122,154,109,0.06);
+  }
+  [data-theme="dark"] .tip-card {
+    background: rgba(42,42,34,0.50);
+  }
+  .tip-card:hover { border-color: rgba(122,154,109,0.18); transform: translateY(-2px); }
+  .tip-card svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+  .tip-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+  .tip-card p { font-size: 0.85rem; color: #8a8678; }
+  [data-theme="dark"] .tip-card p { color: #9a9688; }
+
+  /* ===== COMPLETED CHECKLIST ===== */
+  .checklist { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .checklist-item {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 8px;
+    font-size: 0.85rem;
+    background: rgba(122,154,109,0.06);
+    border: 1px solid rgba(122,154,109,0.10);
+  }
+  .checklist-item svg { width: 16px; height: 16px; color: #7a9a6d; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center; padding: 32px 24px; margin-top: 48px;
+    font-size: 0.85rem;
+  }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 0 16px; }
+    .container { padding: 0 16px; }
+    .nav-links { gap: 12px; }
+    .nav-link span { display: none; }
+    .card { padding: 24px; }
+    .scenario-grid { grid-template-columns: 1fr; }
+    .hero { padding: 100px 0 40px; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .workflow-chart { flex-direction: column; gap: 8px; }
+    .wf-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3L3 8.5v11L14 25l11-5.5v-11L14 3z"/>
+      <path d="M14 3v22"/>
+      <path d="M3 8.5l11 5.5"/>
+      <path d="M14 14l11-5.5"/>
+    </svg>
+    BMad
+  </a>
+  <div class="nav-links">
+    <a href="#workflows" class="nav-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 4h12M2 8h12M2 12h8"/>
+      </svg>
+      <span>Workflows</span>
+    </a>
+    <a href="#principles" class="nav-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="8" r="6"/>
+        <path d="M8 5v3l2 2"/>
+      </svg>
+      <span>Principles</span>
+    </a>
+    <a href="#example" class="nav-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8l3 3 5-6"/>
+      </svg>
+      <span>Example</span>
+    </a>
+    <a href="#tips" class="nav-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 13l-3-3"/>
+        <circle cx="6" cy="8" r="4"/>
+        <path d="M6 6v4M4 8h4"/>
+      </svg>
+      <span>Tips</span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg class="sun" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="4"/>
+        <path d="M11 1v2M11 19v2M1 11h2M19 11h2M3.93 3.93l1.41 1.41M16.66 16.66l1.41 1.41M3.93 18.07l1.41-1.41M16.66 5.34l1.41-1.41"/>
+      </svg>
+      <svg class="moon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.5 13A8 8 0 019 4.5 8 8 0 1017.5 13z"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 1v12M1 7h12"/>
+      </svg>
+      Workflow Guide
+    </div>
+    <h1>Navigate your <span>BMad</span> Development</h1>
+    <p>
+      From greenfield starts to daily maintenance — a practical guide to choosing the right
+      workflow for every change, big or small.
+    </p>
+    <div class="hero-cta">
+      <a href="#workflows" class="btn-primary">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 15V3M5 7l4-4 4 4"/>
+        </svg>
+        Explore Workflows
+      </a>
+      <a href="#quickref" class="btn-secondary">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="12" height="10" rx="1"/>
+          <path d="M9 7v4M9 7l-2 2M9 7l2 2"/>
+        </svg>
+        Quick Reference
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== INITIAL DEVELOPMENT ===== -->
+<section id="initial-dev">
+  <div class="container">
+    <div class="divider"></div>
+    <div class="section-header reveal">
+      <svg class="section-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="14" cy="14" r="11"/>
+        <path d="M14 8v6l4 2"/>
+      </svg>
+      <h2>Initial Development</h2>
+    </div>
+    <p class="section-subtitle reveal">The full greenfield workflow — completed for this project.</p>
+
+    <div class="card reveal">
+      <div class="workflow-chart">
+        <span class="wf-node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l4 12 2-6 6-2L2 2z"/></svg> PRD</span>
+        <span class="wf-arrow">&#8594;</span>
+        <span class="wf-node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M6 6h4M6 10h4"/></svg> UX</span>
+        <span class="wf-arrow">&#8594;</span>
+        <span class="wf-node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l4-2 4 2v4l-4 2-4-2V4z"/><path d="M4 8l4 2 4-2"/></svg> Architecture</span>
+        <span class="wf-arrow">&#8594;</span>
+        <span class="wf-node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M2 8h12M2 11h8"/></svg> Epics</span>
+        <span class="wf-arrow">&#8594;</span>
+        <span class="wf-node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M5 8l2 2 4-4"/></svg> Stories</span>
+        <span class="wf-arrow">&#8594;</span>
+        <span class="wf-node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2H5a2 2 0 00-2 2v8a2 2 0 002 2h6a2 2 0 002-2V4a2 2 0 00-2-2z"/><path d="M6 5h4M6 8h4M6 11h2"/></svg> Dev</span>
+      </div>
+      <div class="checklist" style="margin-top: 8px;">
+        <span class="checklist-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L6 12l-3-3"/></svg>
+          bmad-prd
+        </span>
+        <span class="checklist-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L6 12l-3-3"/></svg>
+          bmad-ux
+        </span>
+        <span class="checklist-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L6 12l-3-3"/></svg>
+          bmad-create-architecture
+        </span>
+        <span class="checklist-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L6 12l-3-3"/></svg>
+          bmad-create-epics-and-stories
+        </span>
+        <span class="checklist-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L6 12l-3-3"/></svg>
+          bmad-dev-story
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKFLOWS (Scenarios) ===== -->
+<section id="workflows">
+  <div class="container">
+    <div class="divider"></div>
+    <div class="section-header reveal">
+      <svg class="section-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2v4M6 6l2 2M2 14h4M22 14h4M6 22l2-2M20 6l2-2M14 22v4M20 20l2 2"/>
+        <circle cx="14" cy="14" r="6"/>
+        <circle cx="14" cy="14" r="2"/>
+      </svg>
+      <h2>Iterative Workflows</h2>
+    </div>
+    <p class="section-subtitle reveal">Choose your path based on the size and nature of the change.</p>
+
+    <div class="scenario-grid">
+
+      <!-- Scenario 1 -->
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V10M18 20V4M6 20v-4"/>
+          </svg>
+        </div>
+        <h3>Small Enhancement</h3>
+        <div class="scenario-use">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v6l4 2"/></svg>
+          UI tweaks, filters, minor additions that don't change architecture
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-step"><span class="step-marker">1</span> bmad-create-epics-and-stories</div>
+          <div class="workflow-step"><span class="step-marker">2</span> bmad-create-story</div>
+          <div class="workflow-step"><span class="step-marker">3</span> bmad-dev-story</div>
+        </div>
+        <div class="example-block">
+          <strong>Examples</strong>
+          <ul>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M7 2v10"/></svg>
+              Add search to post list
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h10M2 7h7M2 10h4"/></svg>
+              Add sorting options
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="9" height="9" rx="1"/><path d="M7 5v4M5 7h4"/></svg>
+              UI refinements
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l4-4 4 4"/></svg>
+              Add pagination controls
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scenario 2 -->
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <path d="M8 8h8M8 12h6M8 16h4"/>
+          </svg>
+        </div>
+        <h3>Medium Feature</h3>
+        <div class="scenario-use">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v6l4 2"/></svg>
+          New features needing backend changes, DB tables, or significant UI
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-step"><span class="step-marker">1</span> bmad-prd <span style="font-weight:400; color:#8a8678; font-size:0.8rem;">(update mode)</span></div>
+          <div class="workflow-step"><span class="step-marker">2</span> bmad-create-architecture <span style="font-weight:400; color:#8a8678; font-size:0.8rem;">(update mode)</span></div>
+          <div class="workflow-step"><span class="step-marker">3</span> bmad-create-epics-and-stories</div>
+          <div class="workflow-step"><span class="step-marker">4</span> bmad-create-story &rarr; bmad-dev-story</div>
+        </div>
+        <div class="example-block">
+          <strong>Examples</strong>
+          <ul>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a4 4 0 108 0 4 4 0 00-8 0z"/><path d="M7 5v4M5 7h4"/></svg>
+              Add comments system
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5" r="2"/><path d="M3 12c0-2.2 1.8-4 4-4s4 1.8 4 4"/></svg>
+              Add user profiles
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v12M1 7h12"/><circle cx="7" cy="7" r="2"/></svg>
+              Add notification system
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v4h4"/><path d="M8 5L3 10v3h3l5-5z"/><path d="M12 8v4H8"/></svg>
+              Add file upload
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scenario 3 -->
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3>Major Feature</h3>
+        <div class="scenario-use">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v6l4 2"/></svg>
+          Features that fundamentally change the system or need extensive design
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-step"><span class="step-marker">1</span> bmad-prd <span style="font-weight:400; color:#8a8678; font-size:0.8rem;">(new or major update)</span></div>
+          <div class="workflow-step"><span class="step-marker">2</span> bmad-ux</div>
+          <div class="workflow-step"><span class="step-marker">3</span> bmad-create-architecture</div>
+          <div class="workflow-step"><span class="step-marker">4</span> bmad-create-epics-and-stories</div>
+          <div class="workflow-step"><span class="step-marker">5</span> bmad-sprint-planning <span style="font-weight:400; color:#8a8678; font-size:0.8rem;">(optional)</span></div>
+          <div class="workflow-step"><span class="step-marker">6</span> bmad-dev-story</div>
+        </div>
+        <div class="example-block">
+          <strong>Examples</strong>
+          <ul>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="10" height="10" rx="1"/><path d="M6 5h2M5 8h4"/></svg>
+              Add multi-tenancy
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5" r="2"/><path d="M4 12c0-1.5 1.3-3 3-3s3 1.5 3 3"/></svg>
+              Add payment system
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l-2 2 2 2"/><path d="M9 3l2 2-2 2"/><path d="M8 1L6 5"/></svg>
+              Add API integrations
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="1"/><path d="M10 4C8.8 2.8 7 2 5 2s-3.8.8-5 2"/><path d="M12 6c-1.2-1.8-3-3-5-3s-3.8 1.2-5 3"/></svg>
+              Add real-time features
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scenario 4 -->
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8C16 4.5 13.5 2 10 2S4 4.5 4 8c0 2.5 2 5 4 6s2 3 2 4"/>
+            <path d="M10 20v2"/>
+            <path d="M8 22h4"/>
+            <path d="M17 12c2.2 0 4-1.8 4-4s-1.8-4-4-4c-1 0-1.9.4-2.6 1"/>
+            <circle cx="17" cy="18" r="3"/>
+            <path d="M15 18h4"/>
+          </svg>
+        </div>
+        <h3>Bug Fix</h3>
+        <div class="scenario-use">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v6l4 2"/></svg>
+          Fixing defects in existing functionality
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-step"><span class="step-marker">1</span> bmad-create-story <span style="font-weight:400; color:#8a8678; font-size:0.8rem;">(with reproduction steps)</span></div>
+          <div class="workflow-step"><span class="step-marker">2</span> bmad-dev-story</div>
+        </div>
+        <div class="alt-text">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;vertical-align:middle;margin-right:4px;"><path d="M6 4l2 2-2 2"/><path d="M10 4l-2 2 2 2"/></svg>
+          Alternative: Use <strong>bmad-quick-dev</strong> for trivial fixes
+        </div>
+        <div class="example-block">
+          <strong>Examples</strong>
+          <ul>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="8" height="10" rx="1"/><path d="M6 8h2"/><path d="M7 5v3"/></svg>
+              Fix broken authentication flow
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="10" height="10" rx="1"/><path d="M5 5h4"/><path d="M5 9h2"/></svg>
+              Fix responsive layout issues
+            </li>
+            <li>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1l2 4h4l-3 2 1 4-4-2-4 2 1-4-3-2h4z"/></svg>
+              Fix data validation errors
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRINCIPLES ===== -->
+<section id="principles">
+  <div class="container">
+    <div class="divider"></div>
+    <div class="section-header reveal">
+      <svg class="section-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3L3 9v10l11 6 11-6V9L14 3z"/>
+        <path d="M14 3v22"/>
+        <path d="M3 9l11 6"/>
+        <path d="M14 15l11-6"/>
+      </svg>
+      <h2>Key Principles</h2>
+    </div>
+    <p class="section-subtitle reveal">The philosophy that keeps your project coherent through every iteration.</p>
+
+    <div class="card reveal">
+      <div class="principles-list">
+        <div class="principle-item">
+          <div class="principle-num">1</div>
+          <div class="principle-text">
+            <strong>Documents are living</strong> — Update existing PRD / architecture rather than creating new ones (unless the change is massive).
+          </div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-num">2</div>
+          <div class="principle-text">
+            <strong>BMad maintains context</strong> — Each skill reads previous artifacts, so you never start from scratch.
+          </div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-num">3</div>
+          <div class="principle-text">
+            <strong>Scale the process</strong> — Small changes need fewer steps; large changes need the full workflow.
+          </div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-num">4</div>
+          <div class="principle-text">
+            <strong>Epics are additive</strong> — Add Epic 3, Epic 4, etc. as you introduce new feature areas.
+          </div>
+        </div>
+        <div class="principle-item">
+          <div class="principle-num">5</div>
+          <div class="principle-text">
+            <strong>Fresh context windows</strong> — Run each skill in a fresh context window for best results.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXAMPLE ===== -->
+<section id="example">
+  <div class="container">
+    <div class="divider"></div>
+    <div class="section-header reveal">
+      <svg class="section-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2v4M4 4l2 2M2 14h4M22 14h4M4 24l2-2M14 22v4M24 24l-2-2"/>
+        <circle cx="14" cy="14" r="4"/>
+      </svg>
+      <h2>Example: Adding a Tag System</h2>
+    </div>
+    <p class="section-subtitle reveal">Walk through a real medium-feature addition — tags for posts.</p>
+
+    <div class="card reveal">
+      <div class="example-console">
+        <div class="ec-line"><span class="ec-cmd">bmad-prd</span><span class="ec-comment"> &nbsp;(update)</span></div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Add FR-15: Tag system</div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Define tag CRUD requirements</div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Define tag filtering for public pages</div>
+        <div style="height:8px;"></div>
+        <div class="ec-line"><span class="ec-cmd">bmad-create-architecture</span><span class="ec-comment"> &nbsp;(update)</span></div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Add tags table</div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Add post_tags pivot table</div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Define API endpoints for tag management</div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Define API endpoints for tag filtering</div>
+        <div style="height:8px;"></div>
+        <div class="ec-line"><span class="ec-cmd">bmad-create-epics-and-stories</span></div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Create Epic 3: Tag Management</div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Break down into stories</div>
+        <div style="height:8px;"></div>
+        <div class="ec-line"><span class="ec-cmd">bmad-create-story</span></div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> "As admin, I can create/edit/delete tags"</div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> "As visitor, I can filter posts by tag"</div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> "As visitor, I can see tag counts"</div>
+        <div style="height:8px;"></div>
+        <div class="ec-line"><span class="ec-cmd">bmad-dev-story</span></div>
+        <div class="ec-line"><span class="ec-dash">&#8212;</span> Implement each story sequentially</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUICK REFERENCE ===== -->
+<section id="quickref">
+  <div class="container">
+    <div class="divider"></div>
+    <div class="section-header reveal">
+      <svg class="section-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="3" width="20" height="22" rx="2"/>
+        <path d="M9 3v2M19 3v2"/>
+        <path d="M4 11h20"/>
+        <path d="M10 16h8M10 20h5"/>
+      </svg>
+      <h2>Quick Reference</h2>
+    </div>
+    <p class="section-subtitle reveal">At-a-glance guide to choosing your workflow.</p>
+
+    <div class="card reveal" style="overflow-x:auto; padding:0;">
+      <table class="quick-ref">
+        <thead>
+          <tr>
+            <th>Change Type</th>
+            <th>Workflow</th>
+            <th>Skills Used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"><path d="M12 10L7 5l-5 5"/></svg>
+              Small Enhancement
+            </td>
+            <td>Stories only</td>
+            <td><code>create-epics-and-stories</code> &rarr; <code>create-story</code> &rarr; <code>dev-story</code></td>
+          </tr>
+          <tr>
+            <td>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"><rect x="2" y="2" width="10" height="10" rx="1"/><path d="M7 5v4M5 7h4"/></svg>
+              Medium Feature
+            </td>
+            <td>Update PRD + Arch</td>
+            <td><code>prd</code> &rarr; <code>create-architecture</code> &rarr; <code>create-epics-and-stories</code> &rarr; <code>dev-story</code></td>
+          </tr>
+          <tr>
+            <td>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"><path d="M7 1v12M1 7h12"/><circle cx="7" cy="7" r="2"/></svg>
+              Major Feature
+            </td>
+            <td>Full cycle</td>
+            <td><code>prd</code> &rarr; <code>ux</code> &rarr; <code>create-architecture</code> &rarr; <code>create-epics-and-stories</code> &rarr; <code>dev-story</code></td>
+          </tr>
+          <tr>
+            <td>
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M12 12c-1.5-2-3.5-3-6-3s-4.5 1-6 3"/></svg>
+              Bug Fix
+            </td>
+            <td>Direct to story</td>
+            <td><code>create-story</code> &rarr; <code>dev-story</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIPS ===== -->
+<section id="tips">
+  <div class="container">
+    <div class="divider"></div>
+    <div class="section-header reveal">
+      <svg class="section-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2v4M4 4l2 2M2 14h4M4 24l2-2M14 22v4M24 24l-2-2M22 14h4"/>
+        <circle cx="14" cy="14" r="3"/>
+      </svg>
+      <h2>Tips for Success</h2>
+    </div>
+    <p class="section-subtitle reveal">Small practices that make a big difference.</p>
+
+    <div class="tips-grid">
+      <div class="tip-card reveal">
+        <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13l2-3-2-3"/>
+          <circle cx="10" cy="10" r="7"/>
+        </svg>
+        <div>
+          <h4>Be specific in stories</h4>
+          <p>Include acceptance criteria, edge cases, and technical notes.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 15l4-4 4 4"/>
+          <path d="M5 9l4-4 4 4"/>
+        </svg>
+        <div>
+          <h4>Update incrementally</h4>
+          <p>Don't let documents get out of sync with implementation.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17l5-5-5-5"/>
+          <path d="M13 17l5-5-5-5"/>
+        </svg>
+        <div>
+          <h4>Test as you go</h4>
+          <p>Run verification after each story implementation.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10" cy="10" r="7"/>
+          <path d="M10 7v3l2 2"/>
+        </svg>
+        <div>
+          <h4>Use bmad-help</h4>
+          <p>When unsure of next step, run <code style="font-size:0.8rem;">bmad-help</code> for guidance.</p>
+        </div>
+      </div>
+      <div class="tip-card reveal">
+        <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="12" height="14" rx="1"/>
+          <path d="M8 3v14M12 3v14"/>
+        </svg>
+        <div>
+          <h4>Keep mockups current</h4>
+          <p>Update mockups when UI changes significantly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <p>BMad Workflow Guide &mdash; Navigate your development from greenfield to maintenance.</p>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // Theme toggle
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const stored = localStorage.getItem('bmad-theme');
+  if (stored) html.setAttribute('data-theme', stored);
+
+  toggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('bmad-theme', next);
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav link scroll
+  document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  document.querySelectorAll('.hero-cta a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
